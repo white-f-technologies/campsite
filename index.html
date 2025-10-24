@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutanywana Secondary School - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== ANIMATED BACKGROUNDS ===== */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+
+        .bg-geometric {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: var(--light);
+            opacity: 0.9;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(231, 76, 60, 0.1) 0%, transparent 20%);
+        }
+
+        .bg-wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: -1;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%232c3e50" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%232c3e50" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%232c3e50"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background: rgba(142, 151, 153, 0.9);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 1rem;
+            background: rgba(44, 62, 80, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            background-image: url(files/);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(135deg, rgba(44, 62, 80, 0.8) 0%, rgba(52, 152, 219, 0.7) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-accent:hover {
+            background: #c0392b;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* ===== FEATURES/CARDS ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover h3,
+        .feature-card:hover p,
+        .feature-card:hover .feature-icon {
+            color: white;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card p {
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== NEWS CAROUSEL ===== */
+        
+        .news-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+        }
+
+        .news-carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding: 1rem 0 2rem 0;
+            scroll-snap-type: x mandatory;
+            max-width: 1200px;
+            margin: 0 auto;
+            scroll-padding: 0 1.5rem;
+        }
+
+        .news-carousel > * {
+            scroll-snap-align: start;
+            flex: 0 0 auto;
+        }
+
+        .news-item {
+            min-width: 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .news-item .date {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-bottom-left-radius: 15px;
+            border-top-right-radius: 15px;
+            font-weight: 600;
+            background-color: #e74c3c;
+        }
+
+        .news-item h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+    
+            /* Updated News Section Styles */
+            .news-item {
+            min-width: 300px;
+            width: 320px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .news-media {
+            margin-top: 15px;
+            order: 3;
+        }
+
+        .news-media img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .news-media video {
+            width: 100%;
+            max-height: 180px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .news-media audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .news-item h3 {
+            margin: 1rem 0;
+            color: var(--primary);
+            order: 1;
+        }
+
+        .news-item p {
+            margin-bottom: 1rem;
+            order: 2;
+        }
+
+        .news-item .date {
+            order: 0;
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .news-item .btn {
+            order: 4;
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+
+        .footer-wave {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%232c3e50" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%232c3e50" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%232c3e50"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-column p, .footer-column a {
+            margin-bottom: 1rem;
+            display: block;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ===== PAGE TRANSITIONS ===== */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .page-transition.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top-color: var(--secondary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+                gap: 2rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fadeUp {
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        /* news-media */
+        .news-media {
+            margin-top: 15px;
+        }
+
+        .news-media img, 
+        .news-media video {
+            max-width: 50%;
+            border-radius: 8px;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .news-media audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-particles" id="particles"></div>
+    <div class="bg-geometric"></div>
+    <div class="bg-wave"></div>
+
+    <!-- Page Transition Loader -->
+    <div class="page-transition" id="pageTransition">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <img src="files/white man.png" alt="School Logo">
+                <span></span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#academics">Academics</a>
+                <a href="#admissions">Admissions</a>
+                <a href="#contact">Contact</a>
+                <a href="admin.html">News Updates</a>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="animate-fadeUp">Welcome to Mutanywana Secondary School</h1>
+            <p class="animate-fadeUp delay-1">Excellence in Education and Character Development</p>
+            <div class="animate-fadeUp delay-2">
+                <a href="#admissions" class="btn">Apply Now</a>
+                <a href="#about" class="btn btn-accent">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-title">
+            <h2>About Our School</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-fadeUp">
+                <div class="feature-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Our Mission</h3>
+                <p>To provide quality education that empowers students to achieve their full potential in academics, sports, and character development.</p>
+            </div>
+            <div class="feature-card animate-fadeUp delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <h3>Our Facilities</h3>
+                <p>State-of-the-art classrooms, well-equipped science labs, computer labs, library, and extensive sports facilities.</p>
+            </div>
+            <div class="feature-card animate-fadeUp delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Our Staff</h3>
+                <p>Highly qualified and experienced teachers committed to student success and holistic development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section class="section" id="academics" style="background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);">
+        <div class="section-title">
+            <h2>Academic Programs</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-fadeUp">
+                <div class="feature-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>Science Stream</h3>
+                <p>Comprehensive program covering Physics, Chemistry, Biology, and Advanced Mathematics with modern laboratory facilities.</p>
+            </div>
+            <div class="feature-card animate-fadeUp delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Arts Stream</h3>
+                <p>Diverse curriculum including History, Geography, Literature, Fine Arts, and Languages with expert instructors.</p>
+            </div>
+            <div class="feature-card animate-fadeUp delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Technical Subjects</h3>
+                <p>Practical courses in Computer Studies, Agriculture, Business Studies, and Technical Drawing with hands-on training.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="section news-section" id="news">
+        <div class="section-title">
+            <h2>Latest News & Events</h2>
+        </div>
+        <div class="news-carousel" id="newsCarousel">
+            <!-- News items will be loaded here dynamically -->
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section class="section" id="admissions">
+        <div class="section-title">
+            <h2>Admissions</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-fadeUp">
+                <div class="feature-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Requirements</h3>
+                <p>Completed application form, academic records, birth certificate, and recent passport photos.</p>
+            </div>
+            <div class="feature-card animate-fadeUp delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3>Process</h3>
+                <p>Submit documents, attend interview, take placement test (if required), and pay fees upon acceptance.</p>
+            </div>
+            <div class="feature-card animate-fadeUp delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Deadlines</h3>
+                <p>Applications for Form 1 close on December 15th each year. Late applications may be considered.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="btn btn-accent">Download Application Form</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-fadeUp">
+                <h3>Send a Message</h3>
+                <form id="contactForm" style="margin-top: 1.5rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" placeholder="Your Name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="email" placeholder="Your Email" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <textarea placeholder="Your Message" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; min-height: 120px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+            <div class="feature-card animate-fadeUp delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>Mutanywana Secondary School<br>
+                P.O. Box 1234<br>
+                Mutanywana,</p>
+                <div style="margin-top: 2rem;" >
+                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.808636187137!2d29.946141874038375!3d0.12623856428859215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1761e5e2a1541c93%3A0x95d825d8a2627277!2sMutanywana%20Secondary%20School!5e0!3m2!1sen!2sug!4v1743510651366!5m2!1sen!2sug"
+                  width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <div class="feature-card animate-fadeUp delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Quick Contacts</h3>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +255 123 456 789</p>
+                <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@mutanywana.sc.tz</p>
+                <p><i class="fas fa-clock" style="margin-right: 10px;"></i> Office Hours: 8:00 AM - 4:00 PM</p>
+                
+                <div style="margin-top: 2rem;">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wave"></div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#academics">Academics</a>
+                <a href="#admissions">Admissions</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">School Calendar</a>
+                <a href="#">Exam Results</a>
+                <a href="#">School Policies</a>
+                <a href="#">Career Guidance</a>
+                <a href="#">Library</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> P.O. Box 1234, Mutanywana</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +255 123 456 789</p>
+                <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@mutanywana.sc.tz</p>
+            </div>
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for updates and announcements.</p>
+                <form style="margin-top: 1rem;">
+                    <input type="email" placeholder="Your Email" required style="width: 100%; padding: 0.8rem; border: none; border-radius: 5px; margin-bottom: 0.5rem;">
+                    <button type="submit" class="btn" style="width: 100%; padding: 0.8rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Mutanywana Secondary School. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create particles for background
+            createParticles();
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenu');
+            const navMenu = document.getElementById('navMenu');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Show page transition
+                    const pageTransition = document.getElementById('pageTransition');
+                    pageTransition.classList.add('active');
+                    
+                    setTimeout(() => {
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                        
+                        // Hide mobile menu if open
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                        
+                        // Hide page transition
+                        setTimeout(() => {
+                            pageTransition.classList.remove('active');
+                        }, 500);
+                    }, 500);
+                });
+            });
+
+            // Form validation
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    if (!validateEmail(email)) {
+                        alert('Please enter a valid email address');
+                        return;
+                    }
+                    
+                    // Simulate form submission
+                    alert('Thank you for your message! We will contact you soon.');
+                    this.reset();
+                });
+            }
+
+            // Intersection Observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-fadeUp, .animate-fadeIn').forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 20 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        // Load news on homepage
+        function loadNews() {
+            const news = JSON.parse(localStorage.getItem('mutanywanaNews')) || [];
+            const carousel = document.getElementById('newsCarousel');
+            
+            if (news.length === 0) {
+                carousel.innerHTML = `
+                    <div class="news-item">
+                        <h3>No News Available</h3>
+                        <p>Check back later for updates from our school.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            carousel.innerHTML = news.map((item, index) => {
+                let mediaHTML = '';
+                if (item.media) {
+                    if (item.mediaType === 'image') {
+                        mediaHTML = `<div class="news-media"><img src="${item.media}" alt="${item.title}"></div>`;
+                    } 
+                    else if (item.mediaType === 'video') {
+                        mediaHTML = `<div class="news-media"><video controls src="${item.media}"></video></div>`;
+                    }
+                    else if (item.mediaType === 'audio') {
+                        mediaHTML = `<div class="news-media"><audio controls src="${item.media}"></audio></div>`;
+                    }
+                    else {
+                        mediaHTML = `
+                            <div class="news-media">
+                                <a href="${item.media}" download="${item.mediaName || 'document'}" 
+                                class="btn" style="display: inline-block;">
+                                    <i class="fas fa-file-download"></i> Download ${item.mediaType}
+                                </a>
+                            </div>
+                        `;
+                    }
+                }
+                
+                return `
+                    <div class="news-item animate-fadeIn ${index > 0 ? `delay-${Math.min(index, 4)}` : ''}">
+                        <div class="date">${new Date(item.date).toLocaleDateString()}</div>
+                        <h3>${item.title}</h3>
+                        <p>${item.content.substring(0, 150)}${item.content.length > 150 ? '...' : ''}</p>
+                        ${mediaHTML}
+                        <a href="#" class="btn" style="margin-top: auto; padding: 0.5rem 1.5rem;">Read More</a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Call this when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // ... keep existing DOMContentLoaded code ...
+            loadNews(); // Add this line to load news when page loads
+        });
+
+           //loadNews functions 
+function loadNews() {
+    const news = JSON.parse(localStorage.getItem('mutanywanaNews')) || [];
+    const carousel = document.querySelector('.news-carousel');
+    
+    if (news.length === 0) {
+        carousel.innerHTML = `
+            <div class="news-item">
+                <h3>No News Available</h3>
+                <p>Check back later for updates from our school.</p>
+            </div>
+        `;
+        return;
+    }
+
+    carousel.innerHTML = news.map((item, index) => {
+        let mediaHTML = '';
+        if (item.media) {
+            if (item.mediaType === 'image') {
+                mediaHTML = `<img src="${item.media}" class="news-image" alt="${item.title}">`;
+            } 
+            else if (item.mediaType === 'video') {
+                mediaHTML = `<video controls class="news-image" src="${item.media}"></video>`;
+            }
+            else if (item.mediaType === 'audio') {
+                mediaHTML = `<audio controls src="${item.media}"></audio>`;
+            }
+            else {
+                mediaHTML = `
+                    <div style="margin-top: 10px;">
+                        <a href="${item.media}" download="${item.mediaName || 'document'}" 
+                           class="btn" style="display: inline-block;">
+                            <i class="fas fa-file-download"></i> Download ${item.mediaType}
+                        </a>
+                    </div>
+                `;
+            }
+        }
+        
+        return `
+            <div class="news-item animate-fadeIn ${index > 0 ? `delay-${index}` : ''}">
+                <div class="date">${new Date(item.date).toLocaleDateString()}</div>
+                <h3>${item.title}</h3>
+                <p>${item.content}</p>
+                ${mediaHTML}
+                <a href="#" class="btn" style="margin-top: 1rem; padding: 0.5rem 1.5rem;">Read More</a>
+            </div>
+        `;
+    }).join('');
+}
+
+// Call this when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // ... existing DOMContentLoaded code ...
+    loadNews(); // Add this line to load news when page loads
+});
+    </script>
+</body>
+</html>
